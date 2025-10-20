@@ -13,7 +13,7 @@
                     <article>
                         <h2>
                             <a href="/letters/${letter.id()?c}">
-                                ${letter.name()?html}
+                                ${letter.title()?html}
                             </a>
                             <span>(${(letter.year()!'—')?html})</span>
                         </h2>
@@ -27,7 +27,7 @@
                             <#assign shortText = text />
                         </#if>
                         <p>${shortText?html}</p>
-                        <a href="/letters/${letter.id()?c}">Открыть</a>
+                        <a href="${contextPath}/letters/${letter.id()?c}">Открыть</a>
                     </article>
                 </#list>
             </div>

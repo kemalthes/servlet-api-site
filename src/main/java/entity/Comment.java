@@ -19,7 +19,6 @@ public class Comment {
         this.text = text;
     }
 
-
     public Integer getId() {
         return id;
     }

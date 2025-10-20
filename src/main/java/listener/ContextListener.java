@@ -1,7 +1,9 @@
 package listener;
 
 import com.zaxxer.hikari.HikariDataSource;
+import repository.CommentRepository;
 import repository.LetterRepository;
+import service.CommentService;
 import service.LetterService;
 import util.HikariFactory;
 
@@ -20,9 +22,12 @@ public class ContextListener implements ServletContextListener {
                 "root"
         );
         LetterRepository letterRepository = new LetterRepository(dataSource);
+        CommentRepository commentRepository = new CommentRepository(dataSource);
         LetterService letterService = new LetterService(letterRepository);
+        CommentService commentService = new CommentService(commentRepository);
         sce.getServletContext().setAttribute("dataSource", dataSource);
         sce.getServletContext().setAttribute("letterService", letterService);
+        sce.getServletContext().setAttribute("commentService", commentService);
     }
 
     @Override

@@ -71,22 +71,28 @@ public class LetterRepository {
         }
     }
 
-    public Letter getById(Integer id) {
+    public LetterViewDto getById(Integer id) {
         //language=sql
-        String QUERY = "select * from letters where id = ?";
+        String QUERY = """
+                  select l.title, l.year, l.text, se.name, re.name, u.name from letters l
+                  join users u on u.uuid = l.creator
+                  join history_figures se on se.id = l.sender
+                  join history_figures re on re.id = l.recipient
+                  where l.id = ?
+                  """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(QUERY)) {
             statement.setInt(1, id);
             try (ResultSet rs = statement.executeQuery()) {
                 if (rs.next()) {
-                    return new Letter(
-                            rs.getInt(1),
-                            rs.getInt(2),
-                            rs.getInt(3),
+                    return new LetterViewDto(
+                            id,
+                            rs.getString(1),
+                            rs.getString(2),
+                            rs.getString(3),
                             rs.getString(4),
                             rs.getString(5),
-                            rs.getInt(6),
-                            rs.getString(7)
+                            rs.getString(6)
                     );
                 }
             }

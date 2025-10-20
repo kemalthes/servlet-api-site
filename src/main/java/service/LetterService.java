@@ -1,6 +1,7 @@
 package service;
 
 import dto.LetterViewDto;
+import exception.PathVariableException;
 import repository.LetterRepository;
 
 import java.util.List;
@@ -15,5 +16,22 @@ public class LetterService {
 
     public List<LetterViewDto> getAllLetterViews() {
         return repository.getAllLetterView();
+    }
+
+    public LetterViewDto getByPath(String pathInfo) throws PathVariableException {
+        if (pathInfo == null || pathInfo.length() <= 1) {
+            throw new PathVariableException("Path info is null");
+        }
+        int pathVariable;
+        try {
+            pathVariable = Integer.parseInt(pathInfo.substring(1));
+        } catch (NumberFormatException e) {
+            throw new PathVariableException(e);
+        }
+        LetterViewDto letter = repository.getById(pathVariable);
+        if (letter == null) {
+            throw new PathVariableException("Id not Found");
+        }
+        return repository.getById(pathVariable);
     }
 }

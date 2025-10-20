@@ -31,7 +31,7 @@
 <footer>
     <div>
         <div>
-            <a href="/">HistLet</a>
+            <a href="${contextPath}/">HistLet</a>
             <ul>
                 <li><a href="https://t.me/kemalthes">Telegram</a></li>
                 <li><a href="https://github.com/Kemalthes">Github</a></li>

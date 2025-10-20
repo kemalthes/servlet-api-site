@@ -28,6 +28,6 @@ public class MainServlet extends HttpServlet {
         if (letters != null && !letters.isEmpty()) {
             req.setAttribute("letters", letters);
         }
-        req.getRequestDispatcher("main.ftl").forward(req, resp);
+        req.getRequestDispatcher("/main.ftl").forward(req, resp);
     }
 }
