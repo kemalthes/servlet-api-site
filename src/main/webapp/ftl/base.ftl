@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="${contextPath}/css/styles.css">
     <title><@title></@title></title>
-    <script src="https://code.jquery.com/jquery-latest.min.js"></script>
+<#--    <script src="https://code.jquery.com/jquery-latest.min.js"></script>-->
     <@scripts></@scripts>
 </head>
 
@@ -17,7 +17,7 @@
             <li><a href="${contextPath}/">Home</a></li>
             <li><a href="#">Moderation</a></li>
             <li><a href="#">Create</a></li>
-            <li><a href="#" aria-label="Account"><span>Account</span></a></li>
+            <li><a href="${contextPath}/sign-up" aria-label="Account"><span>Account</span></a></li>
         </ul>
     </div>
 </header>

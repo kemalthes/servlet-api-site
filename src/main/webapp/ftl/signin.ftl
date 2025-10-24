@@ -1,0 +1,28 @@
+<#include "base.ftl">
+
+<#macro title>HistLet</#macro>
+
+<#macro scripts></#macro>
+
+<#macro content>
+    <h1>Sign In page</h1>
+    <#if errors?has_content>
+        <#list errors as error>
+            <h2>${error.message}</h2>
+        </#list>
+    </#if>
+    <form id="signInForm" action="${contextPath}/sign-in" method="post" autocomplete="off">
+        Email:
+        <label for="email"></label><input type="text" id="email" name="email">
+        <div class="error" id="emailError" style="color: red;"></div>
+        <br>
+        Password:
+        <label for="password"></label><input type="password" id="password" name="password">
+        <div class="error" id="passwordError" style="color: red;"></div>
+        <br>
+        <input type="submit" value="Sign in!">
+    </form>
+    <script src="js/sign_in_validation.js"></script>
+</#macro>
+
+

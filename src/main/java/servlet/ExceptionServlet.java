@@ -41,6 +41,6 @@ public class ExceptionServlet extends HttpServlet {
         };
         req.setAttribute("statusCode", code);
         req.setAttribute("message", message);
-        req.getRequestDispatcher("exception.ftl").forward(req, resp);
+        req.getRequestDispatcher("/ftl/exception.ftl").forward(req, resp);
     }
 }

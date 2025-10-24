@@ -23,8 +23,8 @@
         <url-pattern>*.ftl</url-pattern>
     </servlet-mapping>
     
-    <error-page>
+    <!--<error-page>
         <location>/exception</location>
-    </error-page>
+    </error-page>-->
 
 </web-app>

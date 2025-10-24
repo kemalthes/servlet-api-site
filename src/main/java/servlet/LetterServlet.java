@@ -40,6 +40,6 @@ public class LetterServlet extends HttpServlet {
         }
         req.setAttribute("letter", letter);
         req.setAttribute("comments", comments);
-        req.getRequestDispatcher("/letter.ftl").forward(req, resp);
+        req.getRequestDispatcher("/ftl/letter.ftl").forward(req, resp);
     }
 }

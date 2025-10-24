@@ -18,7 +18,7 @@ public class MainServlet extends HttpServlet {
     private LetterService letterService;
 
     @Override
-    public void init() throws ServletException {
+    public void init() {
         letterService = (LetterService) getServletContext().getAttribute("letterService");
     }
 
@@ -28,6 +28,6 @@ public class MainServlet extends HttpServlet {
         if (letters != null && !letters.isEmpty()) {
             req.setAttribute("letters", letters);
         }
-        req.getRequestDispatcher("/main.ftl").forward(req, resp);
+        req.getRequestDispatcher("/ftl/main.ftl").forward(req, resp);
     }
 }

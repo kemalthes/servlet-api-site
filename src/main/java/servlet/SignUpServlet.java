@@ -1,0 +1,53 @@
+package servlet;
+
+import dto.ErrorDto;
+import dto.SignUpDto;
+import service.AuthorizationService;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet(name = "SignUp", urlPatterns = "/sign-up")
+public class SignUpServlet extends HttpServlet {
+
+    private AuthorizationService service;
+
+    @Override
+    public void init() {
+        service = (AuthorizationService) getServletContext().getAttribute("authService");
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        if (req.getSession().getAttribute("email") != null) {
+            resp.sendRedirect("%s/profile".formatted(req.getContextPath()));
+        } else {
+            Object errors = req.getSession().getAttribute("errors");
+            if (errors != null) {
+                req.setAttribute("errors", errors);
+            }
+            req.getRequestDispatcher("/ftl/signup.ftl").forward(req, resp);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        SignUpDto signUpDto = new SignUpDto(
+                req.getParameter("email"),
+                req.getParameter("password"),
+                req.getParameter("name"));
+        List<ErrorDto> errors = service.signUp(signUpDto);
+        if (!errors.isEmpty()) {
+            req.getSession(true).setAttribute("errors", errors);
+            resp.sendRedirect("%s/sign-up".formatted(req.getContextPath()));
+        } else {
+            req.getSession(true).setAttribute("email", signUpDto.getEmail());
+            resp.sendRedirect("%s/profile".formatted(req.getContextPath()));
+        }
+    }
+}

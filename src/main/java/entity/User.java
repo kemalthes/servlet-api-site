@@ -1,32 +1,39 @@
 package entity;
 
-import java.util.UUID;
-
 public class User {
 
-    private UUID uuid;
+    private String uuid;
     private String name;
     private String email;
+    private String password;
     private String role;
     private String avatarId;
     private Integer avatarVersion;
 
     public User() {}
 
-    public User(UUID uuid, String name, String email, String role, String avatarId, Integer avatarVersion) {
+    public User(String uuid, String name, String email, String password, String role, String avatarId, Integer avatarVersion) {
         this.uuid = uuid;
         this.name = name;
         this.email = email;
+        this.password = password;
         this.role = role;
         this.avatarId = avatarId;
         this.avatarVersion = avatarVersion;
     }
 
-    public UUID getUuid() {
+    public User(String name, String email, String password, String role) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+    }
+
+    public String getUuid() {
         return uuid;
     }
 
-    public void setUuid(UUID uuid) {
+    public void setUuid(String uuid) {
         this.uuid = uuid;
     }
 
@@ -44,6 +51,14 @@ public class User {
     }
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getRole() {
