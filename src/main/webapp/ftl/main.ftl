@@ -12,13 +12,11 @@
                 <#list letters as letter>
                     <article>
                         <h2>
-                            <a href="/letters/${letter.id()?c}">
-                                ${letter.title()?html}
-                            </a>
+                            <p>${letter.title()?html}</p>
                             <span>(${(letter.year()!'—')?html})</span>
                         </h2>
-                        <p>Отправитель: ${(letter.sender()!'—')?html}</p>
-                        <p>Адресат: ${(letter.respondent()!'—')?html}</p>
+                        <p>Отправитель:<a href="${contextPath}/history-figure/${letter.senderId()}"> ${(letter.sender()!'—')?html}</a></p>
+                        <p>Адресат: <a href="${contextPath}/history-figure/${letter.respondentId()}"> ${(letter.respondent()!'—')?html}</a></p>
                         <p>Добавил: <a href="${contextPath}/profile/${letter.userUuid()}">${(letter.user()!'—')?html}</a></p>
 
                         <#assign text = (letter.text()!'')?string />

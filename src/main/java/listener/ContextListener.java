@@ -3,10 +3,12 @@ package listener;
 import com.cloudinary.Cloudinary;
 import com.zaxxer.hikari.HikariDataSource;
 import repository.CommentRepository;
+import repository.HistoryFigureRepository;
 import repository.LetterRepository;
 import repository.UserRepository;
 import service.AuthorizationService;
 import service.CommentService;
+import service.HistoryFigureService;
 import service.LetterService;
 import service.UserService;
 import service.ValidationService;
@@ -33,16 +35,19 @@ public class ContextListener implements ServletContextListener {
         LetterRepository letterRepository = new LetterRepository(dataSource);
         CommentRepository commentRepository = new CommentRepository(dataSource);
         UserRepository userRepository = new UserRepository(dataSource);
+        HistoryFigureRepository historyFigureRepository = new HistoryFigureRepository(dataSource);
         LetterService letterService = new LetterService(letterRepository);
         CommentService commentService = new CommentService(commentRepository);
         ValidationService validationService = new ValidationService();
         AuthorizationService authorizationService = new AuthorizationService(validationService, userRepository);
         UserService userService = new UserService(userRepository, validationService, cloudinary);
+        HistoryFigureService historyFigureService = new HistoryFigureService(historyFigureRepository);
         servletContext.setAttribute("dataSource", dataSource);
         servletContext.setAttribute("letterService", letterService);
         servletContext.setAttribute("commentService", commentService);
         servletContext.setAttribute("authService", authorizationService);
         servletContext.setAttribute("userService", userService);
+        servletContext.setAttribute("historicalFigureService", historyFigureService);
     }
 
     @Override

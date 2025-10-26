@@ -16,8 +16,8 @@
                 <span>Год: ${letter.year()?c!""}</span>
             </div>
             <div>
-                <span>От: ${letter.sender()?c!""}</span>
-                <span>Кому: ${letter.respondent()?c!""}</span>
+                <span><a href="${contextPath}/history-figure/${letter.senderId()}">От: ${letter.sender()?c!""}</a></span>
+                <span><a href="${contextPath}/history-figure/${letter.respondentId()}">Кому: ${letter.respondent()?c!""}</a></span>
             </div>
             <div>
                 ${letter.text()!""}

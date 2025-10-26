@@ -23,7 +23,7 @@ public class ValidationService {
             if (password.length() < 6) {
                 res.add(new ErrorDto("password", "Пароль короткий"));
             }
-            if (!password.matches("(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).*")) {
+            if (!password.matches("^(?=.*?[A-ZА-ЯЁ])(?=.*?[a-zа-яё])(?=.*?[0-9]).*$")) {
                 res.add(new ErrorDto("password", "Неверный формат пароля"));
             }
         }
@@ -38,7 +38,7 @@ public class ValidationService {
             if(email.length() < 5) {
                 errors.add(new ErrorDto("email", "Почта слишком короткая"));
             }
-            if(!email.matches("\\S+@\\S+\\.\\S+")) {
+            if(!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
                 errors.add(new ErrorDto("email", "Неверный формат почты"));
             }
         }
