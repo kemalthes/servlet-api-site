@@ -7,19 +7,17 @@ public class User {
     private String email;
     private String password;
     private String role;
-    private String avatarId;
-    private Integer avatarVersion;
+    private String avatarUrl;
 
     public User() {}
 
-    public User(String uuid, String name, String email, String password, String role, String avatarId, Integer avatarVersion) {
+    public User(String uuid, String name, String email, String password, String role, String avatarUrl) {
         this.uuid = uuid;
         this.name = name;
         this.email = email;
         this.password = password;
         this.role = role;
-        this.avatarId = avatarId;
-        this.avatarVersion = avatarVersion;
+        this.avatarUrl = avatarUrl;
     }
 
     public User(String name, String email, String password, String role) {
@@ -69,20 +67,12 @@ public class User {
         this.role = role;
     }
 
-    public String getAvatarId() {
-        return avatarId;
+    public String getAvatarUrl() {
+        return avatarUrl;
     }
 
-    public void setAvatarId(String avatarId) {
-        this.avatarId = avatarId;
-    }
-
-    public Integer getAvatarVersion() {
-        return avatarVersion;
-    }
-
-    public void setAvatarVersion(Integer avatarVersion) {
-        this.avatarVersion = avatarVersion;
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 }
 

@@ -22,7 +22,9 @@
         <br>
         <input type="submit" value="Sign in!">
     </form>
-    <script src="js/sign_in_validation.js"></script>
+    <script src="js/validators.js"></script>
+    <script src="js/formValidation.js"></script>
+    <script src="js/sign_in.js"></script>
 </#macro>
 
 

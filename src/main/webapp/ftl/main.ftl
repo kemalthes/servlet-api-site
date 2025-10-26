@@ -19,7 +19,8 @@
                         </h2>
                         <p>Отправитель: ${(letter.sender()!'—')?html}</p>
                         <p>Адресат: ${(letter.respondent()!'—')?html}</p>
-                        <p>Добавил: ${(letter.user()!'—')?html}</p>
+                        <p>Добавил: <a href="${contextPath}/profile/${letter.userUuid()}">${(letter.user()!'—')?html}</a></p>
+
                         <#assign text = (letter.text()!'')?string />
                         <#if text?length gt 120>
                             <#assign shortText = text?substring(0, 120) + '…' />

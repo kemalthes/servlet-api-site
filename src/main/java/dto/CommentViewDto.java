@@ -1,4 +1,4 @@
 package dto;
 
 
-public record CommentViewDto(Integer id, String sender, String text) {}
+public record CommentViewDto(Integer id, String sender, String senderUuid, String text) {}

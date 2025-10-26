@@ -36,7 +36,7 @@ public class SignUpServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         SignUpDto signUpDto = new SignUpDto(
                 req.getParameter("email"),
                 req.getParameter("password"),
@@ -47,6 +47,7 @@ public class SignUpServlet extends HttpServlet {
             resp.sendRedirect("%s/sign-up".formatted(req.getContextPath()));
         } else {
             req.getSession(true).setAttribute("email", signUpDto.getEmail());
+            req.getSession(true).setAttribute("errors", null);
             resp.sendRedirect("%s/profile".formatted(req.getContextPath()));
         }
     }

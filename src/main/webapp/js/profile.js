@@ -1,0 +1,13 @@
+const nameInput = document.getElementById("name");
+const nameError = document.getElementById("nameError");
+const oldPasswordInput = document.getElementById("oldPassword");
+const oldPasswordError = document.getElementById("oldPasswordError");
+const newPasswordInput = document.getElementById("newPassword");
+const newPasswordError = document.getElementById("newPasswordError");
+const checkName = bindValidator(nameInput, nameError, validateName);
+const checkOldPassword = bindValidator(oldPasswordInput, oldPasswordError, validatePassword);
+const checkNewPassword = bindValidator(newPasswordInput, newPasswordError, validatePassword);
+const signUpForm = document.getElementById("profileForm");
+const signUpFormPass = document.getElementById("profileForm2");
+setupFormValidation(signUpForm, [checkName]);
+setupFormValidation(signUpFormPass, [checkOldPassword, checkNewPassword]);

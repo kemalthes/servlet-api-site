@@ -52,9 +52,10 @@ public class AuthorizationService {
         Optional<User> optionalUser = userRepository.findByEmail(request.getEmail());
         if (optionalUser.isEmpty()) {
             errors.add(new ErrorDto("email", "Пользователь не найден"));
+            return errors;
         }
         if (!PasswordUtil.encrypt(request.getPassword())
-                .equals(optionalUser.orElseThrow().getPassword())) {
+                .equals(optionalUser.get().getPassword())) {
             errors.add(new ErrorDto("password", "Неверный пароль"));
             return errors;
         }

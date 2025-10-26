@@ -21,23 +21,13 @@ public class UserRepository {
 
     public String save(User user) {
         //language=sql
-        String QUERY = "insert into users (name, email, role, avatar_id, avatar_version, password) values (?, ?, ?, ?, ?, ?)";
+        String QUERY = "insert into users (name, email, role, password) values (?, ?, ?, ?)";
         try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(QUERY, Statement.RETURN_GENERATED_KEYS)){
             ps.setString(1, user.getName());
             ps.setString(2, user.getEmail());
             ps.setString(3, user.getRole());
-            if (user.getAvatarId() != null) {
-                ps.setString(4, user.getAvatarId());
-            } else {
-                ps.setNull(4, Types.VARCHAR);
-            }
-            if (user.getAvatarVersion() != null) {
-                ps.setInt(5, user.getAvatarVersion());
-            } else {
-                ps.setNull(5, Types.INTEGER);
-            }
-            ps.setString(6, user.getPassword());
+            ps.setString(4, user.getPassword());
             if (ps.executeUpdate() != 0) {
                 ResultSet rs = ps.getGeneratedKeys();
                 if (rs.next()) {
@@ -52,7 +42,7 @@ public class UserRepository {
 
     public Optional<User> findByEmail(String email) {
         //language=sql
-        String QUERY = "select uuid, name, email, password, role, avatar_id, avatar_version from users where email = ?";
+        String QUERY = "select uuid, name, email, password, role, avatarurl from users where email = ?";
         try (Connection connection = dataSource.getConnection();
         PreparedStatement ps = connection.prepareStatement(QUERY)) {
             ps.setString(1, email);
@@ -64,12 +54,68 @@ public class UserRepository {
                             rs.getString(3),
                             rs.getString(4),
                             rs.getString(5),
-                            rs.getString(6),
-                            rs.getInt(7)
+                            rs.getString(6)
                     ));
                 }
             }
             return Optional.empty();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<User> findByUuid(String uuid) {
+        //language=sql
+        String QUERY = "select uuid, name, email, password, role, avatarurl from users where uuid = cast(? as uuid)";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setString(1, uuid);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(new User(
+                            rs.getString(1),
+                            rs.getString(2),
+                            rs.getString(3),
+                            rs.getString(4),
+                            rs.getString(5),
+                            rs.getString(6)
+                    ));
+                }
+            }
+            return Optional.empty();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean update(User user) {
+        //language=sql
+        String QUERY = "update users set name = ?, email = ?, role = ?, avatarurl = ?, password = ? where uuid = cast(? as uuid)";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setString(1, user.getName());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getRole());
+            if (user.getAvatarUrl() != null) {
+                ps.setString(4, user.getAvatarUrl());
+            } else {
+                ps.setNull(4, Types.VARCHAR);
+            }
+            ps.setString(5, user.getPassword());
+            ps.setString(6, user.getUuid());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean deleteById(String uuid) {
+        //language=sql
+        String QUERY = "delete from users where uuid = cast(? as uuid)";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setString(1, uuid);
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

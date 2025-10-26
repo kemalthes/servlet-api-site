@@ -6,5 +6,8 @@ public record LetterViewDto
          String year,
          String text,
          String sender,
+         Integer senderId,
          String respondent,
-         String user) {}
+         Integer respondentId,
+         String user,
+         String userUuid) {}

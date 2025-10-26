@@ -7,7 +7,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebFilter(filterName = "encodingFilter", urlPatterns = "/**")
+@WebFilter(filterName = "encodingFilter", urlPatterns = "/*")
 public class EncodingFilter extends HttpFilter {
 
     @Override

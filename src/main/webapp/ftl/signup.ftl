@@ -35,8 +35,9 @@
         Already have an account?
         <a href="${contextPath}/sign-in">Sign in</a>
     </p>
-
-    <script src="js/sign_up_validation.js"></script>
+    <script src="js/validators.js"></script>
+    <script src="js/formValidation.js"></script>
+    <script src="js/sign_up.js"></script>
 </#macro>
 
 

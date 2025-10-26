@@ -22,7 +22,7 @@ public class CommentRepository {
         List<CommentViewDto> comments = new ArrayList<>();
         //language=sql
         String QUERY = """
-                select c.id, u.name, c.text
+                select c.id, u.name, u.uuid, c.text
                 from comments c
                 join users u on c.sender = u.uuid
                 where c.letter = ?
@@ -35,7 +35,8 @@ public class CommentRepository {
                 comments.add(new CommentViewDto(
                         rs.getInt(1),
                         rs.getString(2),
-                        rs.getString(3)
+                        rs.getString(3),
+                        rs.getString(4)
                 ));
             }
             return comments;

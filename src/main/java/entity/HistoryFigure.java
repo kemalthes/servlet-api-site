@@ -7,19 +7,17 @@ public class HistoryFigure {
     private Integer born;
     private Integer died;
     private String description;
-    private String avatarId;
-    private Integer avatarVersion;
+    private String avatarUrl;
 
     public HistoryFigure() {}
 
-    public HistoryFigure(Integer id, String name, Integer born, Integer died, String description, String avatarId, Integer avatarVersion) {
+    public HistoryFigure(Integer id, String name, Integer born, Integer died, String description, String avatarUrl) {
         this.id = id;
         this.name = name;
         this.born = born;
         this.died = died;
         this.description = description;
-        this.avatarId = avatarId;
-        this.avatarVersion = avatarVersion;
+        this.avatarUrl = avatarUrl;
     }
 
     public Integer getId() {
@@ -62,20 +60,12 @@ public class HistoryFigure {
         this.description = description;
     }
 
-    public String getAvatarId() {
-        return avatarId;
+    public String getAvatarUrl() {
+        return avatarUrl;
     }
 
-    public void setAvatarId(String avatarId) {
-        this.avatarId = avatarId;
-    }
-
-    public Integer getAvatarVersion() {
-        return avatarVersion;
-    }
-
-    public void setAvatarVersion(Integer avatarVersion) {
-        this.avatarVersion = avatarVersion;
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 }
 

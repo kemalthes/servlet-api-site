@@ -12,7 +12,7 @@
             </div>
             <h2>${letter.title()!""}</h2>
             <div>
-                <span>Автор: ${letter.user()!""}</span>
+                <span><a href="${contextPath}/profile/${letter.userUuid()}">Автор: ${letter.user()!""}</a></span>
                 <span>Год: ${letter.year()?c!""}</span>
             </div>
             <div>
@@ -20,7 +20,7 @@
                 <span>Кому: ${letter.respondent()?c!""}</span>
             </div>
             <div>
-                <pre>${letter.text()!""}</pre>
+                ${letter.text()!""}
             </div>
         </div>
     </#if>
@@ -29,7 +29,7 @@
         <#list comments as comment>
             <section>
                 <div>
-                    <span>${comment.sender()?c!""}</span>
+                    <span><a href="${contextPath}/profile/${comment.senderUuid()}">${comment.sender()?c!""}</a></span>
                 </div>
                 <div>
                     <pre>${comment.text()!""}</pre>

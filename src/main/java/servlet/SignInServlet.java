@@ -46,6 +46,7 @@ public class SignInServlet extends HttpServlet {
             resp.sendRedirect("%s/sign-in".formatted(req.getContextPath()));
         } else {
             req.getSession(true).setAttribute("email", signInDto.getEmail());
+            req.getSession(true).setAttribute("errors", null);
             resp.sendRedirect("%s/profile".formatted(req.getContextPath()));
         }
     }

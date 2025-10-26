@@ -24,7 +24,7 @@ public class LetterRepository {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
-                select l.id, l.title, l.year, l.text, s.name as sender, r.name as recepient, u.name as creator
+                select l.id, l.title, l.year, l.text, s.name, s.id, r.name, r.id, u.name, u.uuid
                 from letters l
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
@@ -39,8 +39,11 @@ public class LetterRepository {
                         rs.getString(3),
                         rs.getString(4),
                         rs.getString(5),
-                        rs.getString(6),
-                        rs.getString(7)));
+                        rs.getInt(6),
+                        rs.getString(7),
+                        rs.getInt(8),
+                        rs.getString(9),
+                        rs.getString(10)));
             }
             return letterViews;
         } catch (SQLException e) {
@@ -74,7 +77,7 @@ public class LetterRepository {
     public LetterViewDto getById(Integer id) {
         //language=sql
         String QUERY = """
-                  select l.title, l.year, l.text, se.name, re.name, u.name from letters l
+                  select l.title, l.year, l.text, se.name, se.id, re.name, re.id, u.name, u.uuid from letters l
                   join users u on u.uuid = l.creator
                   join history_figures se on se.id = l.sender
                   join history_figures re on re.id = l.recipient
@@ -85,15 +88,16 @@ public class LetterRepository {
             statement.setInt(1, id);
             try (ResultSet rs = statement.executeQuery()) {
                 if (rs.next()) {
-                    return new LetterViewDto(
-                            id,
+                    return new LetterViewDto(id,
                             rs.getString(1),
                             rs.getString(2),
                             rs.getString(3),
                             rs.getString(4),
-                            rs.getString(5),
-                            rs.getString(6)
-                    );
+                            rs.getInt(5),
+                            rs.getString(6),
+                            rs.getInt(7),
+                            rs.getString(8),
+                            rs.getString(9));
                 }
             }
             return null;
