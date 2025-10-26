@@ -16,7 +16,7 @@
         <ul>
             <li><a href="${contextPath}/">Home</a></li>
             <li><a href="#">Moderation</a></li>
-            <li><a href="#">Create</a></li>
+            <li><a href=${contextPath}/add">Create</a></li>
             <li><a href="${contextPath}/sign-up" aria-label="Account"><span>Account</span></a></li>
         </ul>
     </div>

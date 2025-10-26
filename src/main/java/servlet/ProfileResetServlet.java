@@ -4,6 +4,7 @@ import dto.UserViewDto;
 import service.UserService;
 
 import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -39,6 +40,10 @@ public class ProfileResetServlet extends HttpServlet {
                 resp.sendRedirect(req.getContextPath() + "/profile/" + uuid);
                 return;
             }
+            Cookie cookie = new Cookie("remember-me", "");
+            cookie.setMaxAge(0);
+            cookie.setPath(req.getContextPath());
+            resp.addCookie(cookie);
             session.removeAttribute("email");
             resp.sendRedirect(req.getContextPath());
         } else {

@@ -5,7 +5,7 @@ function validateEmail(email) {
     if (email.length < 5) {
         return { isValid: false, error: "Почта слишком короткая" };
     }
-    if (!email.match(/\S+@\S+\.\S+/)) {
+    if (!email.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)) {
         return { isValid: false, error: "Неверный формат почты" };
     }
     return { isValid: true, error: "" };

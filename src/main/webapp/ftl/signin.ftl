@@ -22,6 +22,10 @@
         <br>
         <input type="submit" value="Sign in!">
     </form>
+    <p>
+        Нету аккаунта?
+        <a href="${contextPath}/sign-up">Sign up</a>
+    </p>
     <script src="js/validators.js"></script>
     <script src="js/formValidation.js"></script>
     <script src="js/sign_in.js"></script>
