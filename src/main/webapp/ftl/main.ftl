@@ -9,6 +9,21 @@
         <h1>Все письма</h1>
         <#if letters?hasContent>
             <div>
+                <form id="filterForm">
+                    <label>
+                        <input type="text" name="query" placeholder="Поиск...">
+                    </label>
+                    <label>
+                        <select name="sortOrder">
+                            <option value="default">По умолчанию</option>
+                            <option value="year_asc">Год по возрастанию</option>
+                            <option value="year_desc">Год по убыванию</option>
+                        </select>
+                    </label>
+                    <button type="submit">Применить</button>
+                </form>
+            </div>
+            <div id="lettersContainer">
                 <#list letters as letter>
                     <article>
                         <h2>
@@ -37,4 +52,8 @@
             </div>
         </#if>
     </section>
+    <script>
+        var contextPath = '${contextPath}';
+    </script>
+    <script src="${contextPath}/js/filter.js"></script>
 </#macro>

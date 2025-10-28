@@ -4,6 +4,7 @@ import dto.LetterViewDto;
 import exception.PathVariableException;
 import repository.LetterRepository;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class LetterService {
@@ -16,6 +17,20 @@ public class LetterService {
 
     public List<LetterViewDto> getAllLetterViews() {
         return repository.getAllLetterView();
+    }
+
+    public List<LetterViewDto> getAllLetterViewsFilter(String query) {
+        if (query != null && !query.isBlank()) {
+            return repository.getAllLettersTitleContains(query);
+        }
+        return repository.getAllLetterView();
+    }
+
+    public void resultOrderBy(List<LetterViewDto> result, String property, boolean asc) {
+        if (property.equals("year")) {
+            if (asc) result.sort(Comparator.comparing(LetterViewDto::year));
+            else result.sort(Comparator.comparing(LetterViewDto::year).reversed());
+        }
     }
 
     public LetterViewDto getByPath(String pathInfo) throws PathVariableException {

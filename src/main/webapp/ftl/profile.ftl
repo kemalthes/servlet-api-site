@@ -54,9 +54,9 @@
                 <input type="submit" value="Удалить аккаунт">
             </form>
         </#if>
-        <script src="../js/validators.js"></script>
-        <script src="../js/formValidation.js"></script>
-        <script src="../js/profile.js"></script>
-        <script src="../js/alerts.js"></script>
+        <script src="${contextPath}/js/validators.js"></script>
+        <script src="${contextPath}/js/formValidation.js"></script>
+        <script src="${contextPath}/js/profile.js"></script>
+        <script src="${contextPath}/js/alerts.js"></script>
     </#if>
 </#macro>
