@@ -1,13 +1,17 @@
 package repository;
 
+import dto.HistoryFigureOptionDto;
 import dto.LetterViewDto;
 import entity.HistoryFigure;
+import rowmapper.LetterViewDtoRowMapper;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class HistoryFigureRepository {
 
@@ -37,6 +41,26 @@ public class HistoryFigureRepository {
                 }
             }
             return null;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<HistoryFigureOptionDto> getAll() {
+        List<HistoryFigureOptionDto> historyFigureOptionDtos = new ArrayList<>();
+        //language=sql
+        String QUERY = """
+                select id, name from history_figures;
+                """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+                historyFigureOptionDtos.add(new HistoryFigureOptionDto(
+                        rs.getInt(1),
+                        rs.getString(2)));
+            }
+            return historyFigureOptionDtos;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

@@ -28,32 +28,6 @@ public class ProfileEditServlet extends HttpServlet {
         userService = (UserService) getServletContext().getAttribute("userService");
     }
 
-    /*@Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String pathInfo = req.getPathInfo();
-        HttpSession session = req.getSession(false);
-        String email = (String) session.getAttribute("email");
-        Optional<UserViewDto> optionalCurrentUser = userService.findUserByEmail(email);
-        if (optionalCurrentUser.isEmpty()) {
-            resp.sendRedirect(req.getContextPath() + "/login");
-            return;
-        }
-        String uuid = null;
-        if (pathInfo != null) {
-            String[] parts = pathInfo.split("/");
-            if (parts.length >= 2) {
-                uuid = parts[1];
-            }
-        }
-        if (!optionalCurrentUser.get().getUuid().equals(uuid)) {
-            resp.sendRedirect(req.getContextPath() + "/profile/" + uuid);
-            return;
-        }
-        req.setAttribute("user", optionalCurrentUser.get());
-        req.setAttribute("errors", null);
-        req.getRequestDispatcher("/ftl/profile.ftl").forward(req, resp);
-    }*/
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
         String pathInfo = req.getPathInfo();

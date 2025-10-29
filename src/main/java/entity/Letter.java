@@ -22,6 +22,15 @@ public class Letter {
         this.text = text;
     }
 
+    public Letter(Integer sender, Integer recipient, String creator, String title, Integer year, String text) {
+        this.sender = sender;
+        this.recipient = recipient;
+        this.creator = creator;
+        this.title = title;
+        this.year = year;
+        this.text = text;
+    }
+
     public Integer getId() {
         return id;
     }

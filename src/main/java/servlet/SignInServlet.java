@@ -34,6 +34,8 @@ public class SignInServlet extends HttpServlet {
             Object errors = req.getSession().getAttribute("errors");
             if (errors != null) {
                 req.setAttribute("errors", errors);
+            } else {
+                req.setAttribute("errors", null);
             }
             req.getRequestDispatcher("/ftl/signin.ftl").forward(req, resp);
         }
@@ -47,7 +49,8 @@ public class SignInServlet extends HttpServlet {
         List<ErrorDto> errors = service.signIn(signInDto);
         if (!errors.isEmpty()) {
             req.getSession(true).setAttribute("errors", errors);
-            resp.sendRedirect("%s/sign-in".formatted(req.getContextPath()));
+            req.setAttribute("signInDto", signInDto);
+            req.getRequestDispatcher("/ftl/signin.ftl").forward(req, resp);
         } else {
             Cookie rememberCookie = new Cookie("remember-me", userService.findUserByEmail(signInDto.getEmail())
                     .orElseThrow().getUuid());

@@ -27,14 +27,16 @@
                 </#list>
             </#if>
             <form id="profileForm2" action="${contextPath}/profile/edit/${user.uuid}" method="post" autocomplete="off">
-                Email:
+                OldPassword:
                 <label for="oldPassword"></label><input type="password" id="oldPassword" name="oldPassword">
                 <div class="error" id="oldPasswordError" style="color: red;"></div>
                 <br>
-                Password:
-                <label for="newPassword"></label><input type="password" id="newPassword" name="newPassword">
+                NewPassword:
+                <label for="newPassword"></label>
+                <input type="password" id="newPassword" name="newPassword">
                 <div class="error" id="newPasswordError" style="color: red;"></div>
                 <br>
+                <button type="button" onclick="togglePassword()">Показать</button>
                 <input type="submit" value="Поменять!">
             </form>
             <form method="post" action="${contextPath}/profile/upload/${user.uuid}" enctype="multipart/form-data">
@@ -58,5 +60,6 @@
         <script src="${contextPath}/js/formValidation.js"></script>
         <script src="${contextPath}/js/profile.js"></script>
         <script src="${contextPath}/js/alerts.js"></script>
+        <script src="${contextPath}/js/togglePassword.js"></script>
     </#if>
 </#macro>

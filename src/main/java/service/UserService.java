@@ -52,11 +52,10 @@ public class UserService {
         return false;
     }
 
-    public boolean deleteUser(String uuid) {
-        return userRepository.deleteById(uuid);
-    }
-
     public Optional<UserViewDto> findUserByEmail(String email) {
+        if (email == null) {
+            return Optional.empty();
+        }
         Optional<User> optionalUser = userRepository.findByEmail(email);
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
@@ -69,6 +68,10 @@ public class UserService {
             ));
         }
         return Optional.empty();
+    }
+
+    public boolean deleteUser(String uuid) {
+        return userRepository.deleteById(uuid);
     }
 
         public Optional<UserViewDto> findUserById(String uuid) {

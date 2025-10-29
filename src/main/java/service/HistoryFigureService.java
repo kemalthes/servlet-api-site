@@ -1,8 +1,11 @@
 package service;
 
+import dto.HistoryFigureOptionDto;
 import entity.HistoryFigure;
 import exception.PathVariableException;
 import repository.HistoryFigureRepository;
+
+import java.util.List;
 
 public class HistoryFigureService {
 
@@ -23,5 +26,9 @@ public class HistoryFigureService {
             throw new PathVariableException(e);
         }
         return repository.getById(id);
+    }
+
+    public List<HistoryFigureOptionDto> getAllNames() {
+        return repository.getAll();
     }
 }

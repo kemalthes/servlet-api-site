@@ -1,6 +1,8 @@
 package repository;
 
+import dto.HistoryFigureOptionDto;
 import dto.LetterViewDto;
+import entity.HistoryFigure;
 import entity.Letter;
 import rowmapper.LetterViewDtoRowMapper;
 
@@ -21,7 +23,7 @@ public class LetterRepository {
         this.dataSource = dataSource;
     }
 
-    public List<LetterViewDto> getAllLetterView() {
+    public List<LetterViewDto> getAllLetterViewChecked() {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -30,6 +32,7 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
+                where checked = true
                 """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
@@ -43,7 +46,7 @@ public class LetterRepository {
         }
     }
 
-    public List<LetterViewDto> getAllLettersTitleContains(String query) {
+    public List<LetterViewDto> getAllLettersCheckedTitleContains(String query) {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -52,7 +55,7 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
-                where lower(l.title) like lower(?);
+                where lower(l.title) like lower(?) and checked = true;
                 """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
@@ -67,37 +70,33 @@ public class LetterRepository {
         }
     }
 
-    public Integer save(Letter letter) {
+    public void save(Letter letter) {
         //language=sql
-        String QUERY = "insert into letters (sender, recipient, creator, title, year, text) values (?, ?, ?, ?, ?, ?)";
+        String QUERY = "insert into letters (sender, recipient, creator, title, year, text) values (?, ?, cast(? as uuid), ?, ?, ?)";
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement ps = connection.prepareStatement(QUERY, Statement.RETURN_GENERATED_KEYS)){
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
             ps.setInt(1, letter.getSender());
             ps.setInt(2, letter.getRecipient());
             ps.setString(3, letter.getCreator());
             ps.setString(4, letter.getTitle());
             ps.setInt(5, letter.getYear());
             ps.setString(6, letter.getText());
-            if (ps.executeUpdate() != 0) {
-                ResultSet rs = ps.getGeneratedKeys();
-                if (rs.next()) {
-                    return rs.getInt(1);
-                }
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException();
             }
-            return null;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public LetterViewDto getById(Integer id) {
+    public LetterViewDto getCheckedById(Integer id) {
         //language=sql
         String QUERY = """
                   select l.id, l.title, l.year, l.text, se.name, se.id, re.name, re.id, u.name, u.uuid from letters l
                   join users u on u.uuid = l.creator
                   join history_figures se on se.id = l.sender
                   join history_figures re on re.id = l.recipient
-                  where l.id = ?
+                  where l.id = ? and checked = true
                   """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(QUERY)) {
@@ -108,6 +107,77 @@ public class LetterRepository {
                 }
             }
             return null;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public LetterViewDto getUncheckedById(Integer id) {
+        //language=sql
+        String QUERY = """
+                  select l.id, l.title, l.year, l.text, se.name, se.id, re.name, re.id, u.name, u.uuid from letters l
+                  join users u on u.uuid = l.creator
+                  join history_figures se on se.id = l.sender
+                  join history_figures re on re.id = l.recipient
+                  where l.id = ? and checked = false;
+                  """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(QUERY)) {
+            statement.setInt(1, id);
+            try (ResultSet rs = statement.executeQuery()) {
+                if (rs.next()) {
+                    return LetterViewDtoRowMapper.toPojo(rs);
+                }
+            }
+            return null;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<LetterViewDto> getAllLetterViewUnchecked() {
+        List<LetterViewDto> letterViews = new ArrayList<>();
+        //language=sql
+        String QUERY = """
+                select l.id, l.title, l.year, l.text, s.name, s.id, r.name, r.id, u.name, u.uuid
+                from letters l
+                join history_figures s on s.id = l.sender
+                join history_figures r on r.id = l.recipient
+                join users u on u.uuid = l.creator
+                where checked = false
+                """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+                letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
+            }
+            return letterViews;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<LetterViewDto> getAllLetterViewCheckedWhereHistoryFigureIdIs(int id) {
+        List<LetterViewDto> letterViews = new ArrayList<>();
+        //language=sql
+        String QUERY = """
+                select l.id, l.title, l.year, l.text, s.name, s.id, r.name, r.id, u.name, u.uuid
+                from letters l
+                join history_figures s on s.id = l.sender
+                join history_figures r on r.id = l.recipient
+                join users u on u.uuid = l.creator
+                where checked = true and (s.id = ? or r.id = ?);
+                """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
+            preparedStatement.setInt(1, id);
+            preparedStatement.setInt(2, id);
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+                letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
+            }
+            return letterViews;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

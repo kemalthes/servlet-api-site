@@ -35,13 +35,15 @@ public class SignUpServlet extends HttpServlet {
             Object errors = req.getSession().getAttribute("errors");
             if (errors != null) {
                 req.setAttribute("errors", errors);
+            } else {
+                req.setAttribute("errors", null);
             }
             req.getRequestDispatcher("/ftl/signup.ftl").forward(req, resp);
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
         SignUpDto signUpDto = new SignUpDto(
                 req.getParameter("email"),
                 req.getParameter("password"),
@@ -49,7 +51,8 @@ public class SignUpServlet extends HttpServlet {
         List<ErrorDto> errors = service.signUp(signUpDto);
         if (!errors.isEmpty()) {
             req.getSession(true).setAttribute("errors", errors);
-            resp.sendRedirect("%s/sign-up".formatted(req.getContextPath()));
+            req.setAttribute("signUpDto", signUpDto);
+            req.getRequestDispatcher("/ftl/signup.ftl").forward(req, resp);
         } else {
             Cookie rememberCookie = new Cookie("remember-me", userService.findUserByEmail(signUpDto.getEmail())
                     .orElseThrow().getUuid());

@@ -13,11 +13,12 @@
     </#if>
     <form id="signInForm" action="${contextPath}/sign-in" method="post" autocomplete="off">
         Email:
-        <label for="email"></label><input type="text" id="email" name="email">
+        <label for="email"></label><input type="text" id="email" name="email" value="<#if signInDto?has_content>${signInDto.email}</#if>">
         <div class="error" id="emailError" style="color: red;"></div>
         <br>
         Password:
         <label for="password"></label><input type="password" id="password" name="password">
+        <button type="button" onclick="togglePassword()">Показать</button>
         <div class="error" id="passwordError" style="color: red;"></div>
         <br>
         <input type="submit" value="Sign in!">
@@ -29,6 +30,7 @@
     <script src="${contextPath}/js/validators.js"></script>
     <script src="${contextPath}/js/formValidation.js"></script>
     <script src="${contextPath}/js/sign_in.js"></script>
+    <script src="${contextPath}/js/togglePassword.js"></script>
 </#macro>
 
 

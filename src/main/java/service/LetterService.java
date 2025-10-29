@@ -1,6 +1,8 @@
 package service;
 
 import dto.LetterViewDto;
+import entity.HistoryFigure;
+import entity.Letter;
 import exception.PathVariableException;
 import repository.LetterRepository;
 
@@ -15,15 +17,19 @@ public class LetterService {
         this.repository = repository;
     }
 
+    public void save(Letter letter) {
+        repository.save(letter);
+    }
+
     public List<LetterViewDto> getAllLetterViews() {
-        return repository.getAllLetterView();
+        return repository.getAllLetterViewChecked();
     }
 
     public List<LetterViewDto> getAllLetterViewsFilter(String query) {
         if (query != null && !query.isBlank()) {
-            return repository.getAllLettersTitleContains(query);
+            return repository.getAllLettersCheckedTitleContains(query);
         }
-        return repository.getAllLetterView();
+        return repository.getAllLetterViewChecked();
     }
 
     public void resultOrderBy(List<LetterViewDto> result, String property, boolean asc) {
@@ -43,10 +49,14 @@ public class LetterService {
         } catch (NumberFormatException e) {
             throw new PathVariableException(e);
         }
-        LetterViewDto letter = repository.getById(pathVariable);
+        LetterViewDto letter = repository.getCheckedById(pathVariable);
         if (letter == null) {
             throw new PathVariableException("Id not Found");
         }
-        return repository.getById(pathVariable);
+        return repository.getCheckedById(pathVariable);
+    }
+
+    public List<LetterViewDto> getAllLetterViewCheckedWhereHistoryFigureIs(HistoryFigure historyFigure) {
+        return repository.getAllLetterViewCheckedWhereHistoryFigureIdIs(historyFigure.getId());
     }
 }

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="${contextPath}/css/styles.css">
+    <link rel="icon" href="https://res.cloudinary.com/dywvwfvku/image/upload/v1761681340/favicon_cmhlfy.png" type="image/png">
     <title><@title></@title></title>
     <@scripts></@scripts>
 </head>
@@ -15,7 +16,7 @@
         <ul>
             <li><a href="${contextPath}/">Home</a></li>
             <li><a href="#">Moderation</a></li>
-            <li><a href=${contextPath}/add">Create</a></li>
+            <li><a href="${contextPath}/add">Create</a></li>
             <li><a href="${contextPath}/sign-up" aria-label="Account"><span>Account</span></a></li>
         </ul>
     </div>
@@ -30,7 +31,7 @@
 <footer>
     <div>
         <div>
-            <a href="${contextPath}/">HistLet</a>
+            <a href="${contextPath}">HistLet</a>
             <ul>
                 <li><a href="https://t.me/kemalthes">Telegram</a></li>
                 <li><a href="https://github.com/Kemalthes">Github</a></li>

@@ -47,7 +47,7 @@ public class ContextListener implements ServletContextListener {
         servletContext.setAttribute("commentService", commentService);
         servletContext.setAttribute("authService", authorizationService);
         servletContext.setAttribute("userService", userService);
-        servletContext.setAttribute("historicalFigureService", historyFigureService);
+        servletContext.setAttribute("historyFigureService", historyFigureService);
     }
 
     @Override
