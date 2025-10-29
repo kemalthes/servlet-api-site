@@ -25,14 +25,25 @@ public class FilterServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String query = req.getParameter("query");
         String sortOrder = req.getParameter("sortOrder");
-        System.out.println(query + " "+ sortOrder);
-        List<LetterViewDto> filtered = letterService.getAllLetterViewsFilter(query);
+        boolean asc = true;
+        String filterProperty = "";
         if ("year_asc".equals(sortOrder)) {
-            letterService.resultOrderBy(filtered, "year", true);
+            filterProperty = "year";
         } else if ("year_desc".equals(sortOrder)) {
-            letterService.resultOrderBy(filtered, "year",false);
+            asc = false;
+            filterProperty = "year";
         }
-        req.setAttribute("letters", filtered);
+        int page = 1;
+        int pageSize = 5;
+        String pageParam = req.getParameter("page");
+        if (pageParam != null) {
+            try {
+                page = Integer.parseInt(pageParam);
+                if (page < 1) page = 1;
+            } catch (NumberFormatException ignored) {}
+        }
+        List<LetterViewDto> letters = letterService.getAllLetterViewsFilter(query, filterProperty, asc, page, pageSize);
+        req.setAttribute("letters", letters);
         req.getRequestDispatcher("/ftl/main-letters-fragment.ftl").forward(req, resp);
     }
 }

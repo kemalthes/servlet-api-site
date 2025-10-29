@@ -1,6 +1,5 @@
 package servlet;
 
-
 import dto.LetterViewDto;
 import service.LetterService;
 
@@ -24,7 +23,9 @@ public class MainServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        List<LetterViewDto> letters = letterService.getAllLetterViews();
+        int PAGE = 1;
+        int PAGE_SIZE = 5;
+        List<LetterViewDto> letters = letterService.getAllLetterViews(PAGE, PAGE_SIZE);
         if (letters != null && !letters.isEmpty()) {
             req.setAttribute("letters", letters);
         }

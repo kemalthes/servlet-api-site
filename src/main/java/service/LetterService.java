@@ -6,7 +6,6 @@ import entity.Letter;
 import exception.PathVariableException;
 import repository.LetterRepository;
 
-import java.util.Comparator;
 import java.util.List;
 
 public class LetterService {
@@ -18,24 +17,25 @@ public class LetterService {
     }
 
     public void save(Letter letter) {
+        if (letter == null) {
+            throw new IllegalArgumentException();
+        }
         repository.save(letter);
     }
 
-    public List<LetterViewDto> getAllLetterViews() {
-        return repository.getAllLetterViewChecked();
+    public List<LetterViewDto> getAllLetterViews(int page, int pageSize) {
+        return repository.getAllLetterChecked(page, pageSize);
     }
 
-    public List<LetterViewDto> getAllLetterViewsFilter(String query) {
-        if (query != null && !query.isBlank()) {
-            return repository.getAllLettersCheckedTitleContains(query);
-        }
-        return repository.getAllLetterViewChecked();
-    }
-
-    public void resultOrderBy(List<LetterViewDto> result, String property, boolean asc) {
-        if (property.equals("year")) {
-            if (asc) result.sort(Comparator.comparing(LetterViewDto::year));
-            else result.sort(Comparator.comparing(LetterViewDto::year).reversed());
+    public List<LetterViewDto> getAllLetterViewsFilter(String query, String filterProperty, boolean asc, int page, int pageSize) {
+        if ("year".equals(filterProperty)) {
+            if (asc) {
+                return repository.getAllLettersCheckedFilterByYearAscWhere(query, page, pageSize);
+            } else {
+                return repository.getAllLettersCheckedFilterByYearDescWhere(query, page, pageSize);
+            }
+        } else {
+            return repository.getAllLettersCheckedWhere(query, page, pageSize);
         }
     }
 

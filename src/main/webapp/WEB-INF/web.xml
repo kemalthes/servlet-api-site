@@ -23,7 +23,6 @@
         <url-pattern>*.ftl</url-pattern>
     </servlet-mapping>
 
-
     <filter>
         <filter-name>EncodingFilter</filter-name>
         <filter-class>filter.EncodingFilter</filter-class>

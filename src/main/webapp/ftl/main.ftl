@@ -52,8 +52,6 @@
             </div>
         </#if>
     </section>
-    <script>
-        var contextPath = '${contextPath}';
-    </script>
+    <script>var contextPath = '${contextPath}';</script>
     <script src="${contextPath}/js/filter.js"></script>
 </#macro>

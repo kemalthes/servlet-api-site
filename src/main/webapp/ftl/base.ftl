@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="${contextPath}/css/styles.css">
+    <style><#include "/css-static/st1yles.css"></style>
     <link rel="icon" href="https://res.cloudinary.com/dywvwfvku/image/upload/v1761681340/favicon_cmhlfy.png" type="image/png">
     <title><@title></@title></title>
     <@scripts></@scripts>
