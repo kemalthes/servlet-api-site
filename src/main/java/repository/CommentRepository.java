@@ -1,6 +1,7 @@
 package repository;
 
 import dto.CommentViewDto;
+import entity.Comment;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -9,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class CommentRepository {
 
@@ -18,7 +20,7 @@ public class CommentRepository {
         this.dataSource = dataSource;
     }
 
-    public List<CommentViewDto> getCommentsById(Integer id) {
+    public List<CommentViewDto> getCommentsByLetterId(Integer id) {
         List<CommentViewDto> comments = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -26,6 +28,7 @@ public class CommentRepository {
                 from comments c
                 join users u on c.sender = u.uuid
                 where c.letter = ?
+                order by created_at
                 """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
@@ -43,5 +46,55 @@ public class CommentRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Integer save(Comment comment) {
+        String sql = "insert into comments (letter, sender, text) values (?, cast (? as uuid), ?) returning id";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, comment.getLetter());
+            ps.setString(2, comment.getSender());
+            ps.setString(3, comment.getText());
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("id");
+            }
+            return null;
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка при сохранении комментария", e);
+        }
+    }
+
+    public boolean delete(Integer id) {
+        //language=sql
+        String QUERY = "DELETE FROM comments WHERE id = ?";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() != 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<Comment> findById(Integer commentId) {
+        String query = "select id, letter, sender, text from comments where id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, commentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Comment comment = new Comment();
+                    comment.setId(rs.getInt("id"));
+                    comment.setLetter(rs.getInt("letter"));
+                    comment.setSender(rs.getString("sender"));
+                    comment.setText(rs.getString("text"));
+                    return Optional.of(comment);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return Optional.empty();
     }
 }

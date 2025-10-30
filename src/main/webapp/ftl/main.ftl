@@ -1,3 +1,4 @@
+<#-- @ftlvariable name="letters" type="dto.LetterViewDto[]" -->
 <#include "base.ftl">
 
 <#macro title>HistLet</#macro>

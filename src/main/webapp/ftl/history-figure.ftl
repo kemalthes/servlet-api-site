@@ -1,3 +1,6 @@
+<#-- @ftlvariable name="letters" type="dto.LetterViewDto[]" -->
+<#-- @ftlvariable name="historyFigure" type="entity.HistoryFigure" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
 <#macro title>HistLet</#macro>

@@ -1,6 +1,10 @@
+<#-- @ftlvariable name="errors" type="dto.ErrorDto[]" -->
+<#-- @ftlvariable name="isOwnProfile" type="java.lang.String" -->
+<#-- @ftlvariable name="user" type="dto.UserViewDto" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
-<#macro title>HistLet</#macro>
+<#macro title>Профиль</#macro>
 
 <#macro scripts></#macro>
 

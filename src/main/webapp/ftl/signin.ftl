@@ -1,6 +1,9 @@
+<#-- @ftlvariable name="signInDto" type="dto.SignInDto" -->
+<#-- @ftlvariable name="errors" type="dto.ErrorDto[]" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
-<#macro title>HistLet</#macro>
+<#macro title>Вход</#macro>
 
 <#macro scripts></#macro>
 

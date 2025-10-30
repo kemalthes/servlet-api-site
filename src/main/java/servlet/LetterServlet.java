@@ -2,9 +2,12 @@ package servlet;
 
 import dto.CommentViewDto;
 import dto.LetterViewDto;
+import dto.UserViewDto;
+import entity.User;
 import exception.PathVariableException;
 import service.CommentService;
 import service.LetterService;
+import service.UserService;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -19,18 +22,22 @@ public class LetterServlet extends HttpServlet {
 
     private LetterService letterService;
     private CommentService commentService;
+    private UserService userService;
 
     @Override
     public void init() {
         letterService = (LetterService) getServletContext().getAttribute("letterService");
         commentService = (CommentService) getServletContext().getAttribute("commentService");
+        userService = (UserService) getServletContext().getAttribute("userService");
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String pathInfo = req.getPathInfo();
+
         LetterViewDto letter;
         List<CommentViewDto> comments;
+
         try {
             comments = commentService.getByLetterId(pathInfo);
             letter = letterService.getCheckedByPath(pathInfo);
@@ -38,8 +45,14 @@ public class LetterServlet extends HttpServlet {
             resp.sendError(404);
             return;
         }
+
         req.setAttribute("letter", letter);
         req.setAttribute("comments", comments);
+
+        String email = (String) req.getSession().getAttribute("email");
+        String currentUserUuid = userService.findUserByEmail(email).map(UserViewDto::getUuid).orElse(null);
+        req.setAttribute("currentUserUuid", currentUserUuid);
+
         req.getRequestDispatcher("/ftl/letter.ftl").forward(req, resp);
     }
 }

@@ -1,0 +1,12 @@
+create function pgp_armor_headers(text, out key text, out value text) returns setof record
+    immutable
+    strict
+    parallel safe
+    language c
+as
+$$
+begin
+-- missing source code
+end;
+$$;
+

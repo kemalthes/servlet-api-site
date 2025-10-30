@@ -1,3 +1,5 @@
+<#-- @ftlvariable name="letters" type="dto.LetterViewDto[]" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
 <#macro title>Модерация</#macro>
@@ -52,7 +54,7 @@
             </div>
         </#if>
     </section>
-    <script>var contextPath = '${contextPath}';</script>
+    <script>const contextPath = '${contextPath}';</script>
     <script src="${contextPath}/js/filter.js"></script>
     <script src="${contextPath}/js/filterUnchecked.js"></script>
 </#macro>

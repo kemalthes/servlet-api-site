@@ -1,3 +1,6 @@
+<#-- @ftlvariable name="message" type="java.lang.String" -->
+<#-- @ftlvariable name="statusCode" type="java.lang.String" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
 <#macro title>HistLet</#macro>

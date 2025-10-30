@@ -1,3 +1,5 @@
+<#-- @ftlvariable name="historyFigures" type="dto.HistoryFigureOptionDto[]" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
 <#macro title>Добавить письмо</#macro>

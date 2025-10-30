@@ -1,3 +1,5 @@
+<#-- @ftlvariable name="userRole" type="java.lang.String" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <!doctype html>
 <html lang="en">
 <head>

@@ -1,3 +1,5 @@
+<#-- @ftlvariable name="letters" type="dto.LetterViewDto[]" -->
+<#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#if letters?hasContent>
     <#list letters as letter>
         <article>
