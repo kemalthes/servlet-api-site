@@ -33,7 +33,7 @@ public class LetterServlet extends HttpServlet {
         List<CommentViewDto> comments;
         try {
             comments = commentService.getByLetterId(pathInfo);
-            letter = letterService.getByPath(pathInfo);
+            letter = letterService.getCheckedByPath(pathInfo);
         } catch (PathVariableException e) {
             resp.sendError(404);
             return;

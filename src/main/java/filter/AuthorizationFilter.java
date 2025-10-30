@@ -20,7 +20,7 @@ public class AuthorizationFilter extends HttpFilter {
     private UserService userService;
     private static final Map<String, List<String>> accessRules = Map.of(
             "/add", List.of("moderator", "user"),
-            "/moderation", List.of("moderator")
+            "/moderate", List.of("moderator")
     );
 
     @Override
@@ -31,7 +31,7 @@ public class AuthorizationFilter extends HttpFilter {
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws IOException, ServletException {
         String path = req.getRequestURI().substring(req.getContextPath().length());
-        if (!(path.equals("/add") || path.equals("/admin"))) {
+        if (!(path.equals("/add") || path.startsWith("/moderate"))) {
             chain.doFilter(req, res);
             return;
         }

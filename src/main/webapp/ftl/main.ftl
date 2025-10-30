@@ -54,4 +54,5 @@
     </section>
     <script>var contextPath = '${contextPath}';</script>
     <script src="${contextPath}/js/filter.js"></script>
+    <script src="${contextPath}/js/filterChecked.js"></script>
 </#macro>

@@ -15,7 +15,9 @@
         <a href="${contextPath}">HistLet</a>
         <ul>
             <li><a href="${contextPath}/">Home</a></li>
-            <li><a href="#">Moderation</a></li>
+            <#if userRole?has_content && userRole = "moderator">
+                <li><a href="${contextPath}/moderate">Moderation</a></li>
+            </#if>
             <li><a href="${contextPath}/add">Create</a></li>
             <li><a href="${contextPath}/sign-up" aria-label="Account"><span>Account</span></a></li>
         </ul>
@@ -31,7 +33,7 @@
 <footer>
     <div>
         <div>
-            <a href="${contextPath}">HistLet</a>
+            <a href="${contextPath}/">HistLet</a>
             <ul>
                 <li><a href="https://t.me/kemalthes">Telegram</a></li>
                 <li><a href="https://github.com/Kemalthes">Github</a></li>

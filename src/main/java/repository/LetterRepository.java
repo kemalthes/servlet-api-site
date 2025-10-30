@@ -3,6 +3,7 @@ package repository;
 import dto.LetterViewDto;
 import entity.Letter;
 import rowmapper.LetterViewDtoRowMapper;
+import service.LetterService;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -20,7 +21,7 @@ public class LetterRepository {
         this.dataSource = dataSource;
     }
 
-    public void save(Letter letter) {
+    public boolean save(Letter letter) {
         //language=sql
         String QUERY = "insert into letters (sender, recipient, creator, title, year, text) values (?, ?, cast(? as uuid), ?, ?, ?)";
         try (Connection connection = dataSource.getConnection();
@@ -31,27 +32,26 @@ public class LetterRepository {
             ps.setString(4, letter.getTitle());
             ps.setInt(5, letter.getYear());
             ps.setString(6, letter.getText());
-            if (ps.executeUpdate() == 0) {
-                throw new SQLException();
-            }
+            return ps.executeUpdate() != 0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public LetterViewDto getCheckedById(Integer id) {
+    public LetterViewDto getCheckedById(Integer id, boolean isChecked) {
         //language=sql
         String QUERY = """
                   select l.id, l.title, l.year, l.text, se.name, se.id, re.name, re.id, u.name, u.uuid from letters l
                   join users u on u.uuid = l.creator
                   join history_figures se on se.id = l.sender
                   join history_figures re on re.id = l.recipient
-                  where l.id = ? and checked = true
+                  where l.id = ? and checked = ?
                   """;
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement statement = connection.prepareStatement(QUERY)) {
-            statement.setInt(1, id);
-            try (ResultSet rs = statement.executeQuery()) {
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setInt(1, id);
+            ps.setBoolean(2, isChecked);
+            try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return LetterViewDtoRowMapper.toPojo(rs);
                 }
@@ -62,8 +62,7 @@ public class LetterRepository {
         }
     }
 
-
-    public List<LetterViewDto> getAllLetterChecked(int page, int pageSize) {
+    public List<LetterViewDto> getAllLetterChecked(int page, int pageSize, boolean isChecked) {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -72,15 +71,16 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
-                where checked = true
+                where checked = ?
                 offset ? limit ?
                 """;
         int offset = (page - 1) * pageSize;
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
-            preparedStatement.setInt(1, offset);
-            preparedStatement.setInt(2, pageSize);
-            ResultSet rs = preparedStatement.executeQuery();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setBoolean(1, isChecked);
+            ps.setInt(2, offset);
+            ps.setInt(3, pageSize);
+            ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
             }
@@ -90,7 +90,7 @@ public class LetterRepository {
         }
     }
 
-    public List<LetterViewDto> getAllLettersCheckedWhere(String query, int page, int pageSize) {
+    public List<LetterViewDto> getAllLettersCheckedWhere(String query, int page, int pageSize, boolean isChecked) {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -99,16 +99,17 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
-                where checked = true and lower(l.title) like lower(?)
+                where checked = ? and lower(l.title) like lower(?)
                 offset ? limit ?
                 """;
         int offset = (page - 1) * pageSize;
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
-            preparedStatement.setString(1, "%" + query + "%");
-            preparedStatement.setInt(2, offset);
-            preparedStatement.setInt(3, pageSize);
-            ResultSet rs = preparedStatement.executeQuery();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setBoolean(1, isChecked);
+            ps.setString(2, "%" + query + "%");
+            ps.setInt(3, offset);
+            ps.setInt(4, pageSize);
+            ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
             }
@@ -118,7 +119,7 @@ public class LetterRepository {
         }
     }
 
-    public List<LetterViewDto> getAllLettersCheckedFilterByYearAscWhere(String query, int page, int pageSize) {
+    public List<LetterViewDto> getAllLettersCheckedFilterByYearAscWhere(String query, int page, int pageSize, boolean isChecked) {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -127,17 +128,18 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
-                where lower(l.title) like lower(?) and checked = true
+                where lower(l.title) like lower(?) and checked = ?
                 order by l.year
                 offset ? limit ?;
                 """;
         int offset = (page - 1) * pageSize;
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
-            preparedStatement.setString(1, "%" + query + "%");
-            preparedStatement.setInt(2, offset);
-            preparedStatement.setInt(3, pageSize);
-            ResultSet rs = preparedStatement.executeQuery();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setString(1, "%" + query + "%");
+            ps.setBoolean(2, isChecked);
+            ps.setInt(3, offset);
+            ps.setInt(4, pageSize);
+            ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
             }
@@ -147,7 +149,7 @@ public class LetterRepository {
         }
     }
 
-    public List<LetterViewDto> getAllLettersCheckedFilterByYearDescWhere(String query, int page, int pageSize) {
+    public List<LetterViewDto> getAllLettersCheckedFilterByYearDescWhere(String query, int page, int pageSize, boolean isChecked) {
         List<LetterViewDto> letterViews = new ArrayList<>();
         //language=sql
         String QUERY = """
@@ -156,17 +158,18 @@ public class LetterRepository {
                 join history_figures s on s.id = l.sender
                 join history_figures r on r.id = l.recipient
                 join users u on u.uuid = l.creator
-                where lower(l.title) like lower(?) and checked = true
+                where lower(l.title) like lower(?) and checked = ?
                 order by l.year desc
                 offset ? limit ?;
                 """;
         int offset = (page - 1) * pageSize;
         try (Connection connection = dataSource.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
-            preparedStatement.setString(1, "%" + query + "%");
-            preparedStatement.setInt(2, offset);
-            preparedStatement.setInt(3, pageSize);
-            ResultSet rs = preparedStatement.executeQuery();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+            ps.setString(1, "%" + query + "%");
+            ps.setBoolean(2, isChecked);
+            ps.setInt(3, offset);
+            ps.setInt(4, pageSize);
+            ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
             }
@@ -196,6 +199,35 @@ public class LetterRepository {
                 letterViews.add(LetterViewDtoRowMapper.toPojo(rs));
             }
             return letterViews;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean updateLetterToChecked(Letter letter) {
+        // language=sql
+        String QUERY = """
+                update letters set
+                sender = ?,
+                recipient = ?,
+                creator = cast (? as uuid),
+                title = ?,
+                year = ?,
+                text = ?,
+                checked = true
+                where id = cast (? as integer)
+                """;
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(QUERY)) {
+
+            ps.setInt(1, letter.getSender());
+            ps.setInt(2, letter.getRecipient());
+            ps.setString(3, letter.getCreator());
+            ps.setString(4, letter.getTitle());
+            ps.setInt(5, letter.getYear());
+            ps.setString(6, letter.getText());
+            ps.setInt(7, letter.getId());
+            return ps.executeUpdate() != 0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

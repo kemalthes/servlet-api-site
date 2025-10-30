@@ -40,6 +40,7 @@
     <script src="${contextPath}/js/validators.js"></script>
     <script src="${contextPath}/js/formValidation.js"></script>
     <script src="${contextPath}/js/sign_up.js"></script>
+    <script>var contextPath = '${contextPath}';</script>
     <script src="${contextPath}/js/checkPassword.js"></script>
     <script src="${contextPath}/js/togglePassword.js"></script>
 </#macro>

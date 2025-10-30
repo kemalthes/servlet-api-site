@@ -9,7 +9,7 @@ public class Letter {
     private Integer year;
     private String text;
 
-    public Letter() {
+    public Letter(Integer sender, Integer recipient, String creator, String title, String year, String text) {
     }
 
     public Letter(Integer id, Integer sender, Integer recipient, String creator, String title, Integer year, String text) {

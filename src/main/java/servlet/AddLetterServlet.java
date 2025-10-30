@@ -4,6 +4,7 @@ import dto.HistoryFigureOptionDto;
 import dto.UserViewDto;
 import entity.Letter;
 import entity.User;
+import exception.QueryFailedException;
 import repository.HistoryFigureRepository;
 import repository.UserRepository;
 import service.HistoryFigureService;
@@ -47,9 +48,9 @@ public class AddLetterServlet extends HttpServlet {
         int recipientId;
         int year;
         try {
-             senderId = Integer.parseInt(req.getParameter("senderId"));
-             recipientId = Integer.parseInt(req.getParameter("recipientId"));
-             year = Integer.parseInt(req.getParameter("year"));
+            senderId = Integer.parseInt(req.getParameter("senderId"));
+            recipientId = Integer.parseInt(req.getParameter("recipientId"));
+            year = Integer.parseInt(req.getParameter("year"));
         } catch (NumberFormatException e) {
             resp.sendRedirect(req.getContextPath() + "/add");
             return;
@@ -64,7 +65,12 @@ public class AddLetterServlet extends HttpServlet {
         Optional<UserViewDto> optionalUser = userService.findUserByEmail(email);
         if (optionalUser.isPresent()) {
             String userId = optionalUser.get().getUuid();
-            letterService.save(new Letter(senderId, recipientId, userId, title, year, text));
+            try {
+                letterService.save(new Letter(senderId, recipientId, userId, title, year, text));
+            } catch (QueryFailedException e) {
+                resp.sendRedirect(req.getContextPath() + "/add");
+                return;
+            }
         }
         resp.sendRedirect(req.getContextPath());
     }

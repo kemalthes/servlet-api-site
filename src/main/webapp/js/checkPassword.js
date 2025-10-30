@@ -2,7 +2,7 @@ let emailIsTaken = false;
 function checkEmailAvailability() {
     const email = document.getElementById('email').value;
     if (email.trim() === '') return;
-    fetch('${contextPath}/check-email?email=' + encodeURIComponent(email))
+    fetch(contextPath + '/check-email?email=' + encodeURIComponent(email))
         .then(response => response.text())
         .then(text => {
             if (text === 'true') {

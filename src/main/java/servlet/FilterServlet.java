@@ -42,7 +42,7 @@ public class FilterServlet extends HttpServlet {
                 if (page < 1) page = 1;
             } catch (NumberFormatException ignored) {}
         }
-        List<LetterViewDto> letters = letterService.getAllLetterViewsFilter(query, filterProperty, asc, page, pageSize);
+        List<LetterViewDto> letters = letterService.getAllCheckedLetterViewsFilter(query, filterProperty, asc, page, pageSize);
         req.setAttribute("letters", letters);
         req.getRequestDispatcher("/ftl/main-letters-fragment.ftl").forward(req, resp);
     }

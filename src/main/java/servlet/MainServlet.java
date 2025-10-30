@@ -25,7 +25,7 @@ public class MainServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         int PAGE = 1;
         int PAGE_SIZE = 5;
-        List<LetterViewDto> letters = letterService.getAllLetterViews(PAGE, PAGE_SIZE);
+        List<LetterViewDto> letters = letterService.getAllCheckedLetterViews(PAGE, PAGE_SIZE);
         if (letters != null && !letters.isEmpty()) {
             req.setAttribute("letters", letters);
         }
