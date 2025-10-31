@@ -1,10 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('commentForm');
-
     if (form) {
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-
             const formData = new FormData(this);
             fetch(contextPath + '/comments/add', {
                 method: 'POST',
@@ -15,10 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     return response.text();
                 })
                 .then(html => {
-                    document.getElementById('commentsList').insertAdjacentHTML('beforeend', html);
+                    document.getElementById('commentsList').insertAdjacentHTML('afterbegin', html);
                     this.reset();
                 })
-                .catch(err => alert(err.message));
         });
     }
 

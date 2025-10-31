@@ -73,6 +73,12 @@ public class LetterService {
         }
     }
 
+    public void deleteById(Integer id) throws QueryFailedException {
+        if (!repository.deleteById(id)) {
+            throw new QueryFailedException();
+        }
+    }
+
     private List<LetterViewDto> getAllLetterViewsFilter(String query, String filterProperty, boolean asc, int page, int pageSize, boolean isChecked) {
         if ("year".equals(filterProperty)) {
             if (asc) {

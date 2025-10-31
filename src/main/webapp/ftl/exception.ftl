@@ -3,12 +3,21 @@
 <#-- @ftlvariable name="contextPath" type="java.lang.String" -->
 <#include "base.ftl">
 
-<#macro title>HistLet</#macro>
-
-<#macro scripts></#macro>
+<#macro title>Ошибка</#macro>
 
 <#macro content>
-    <h1>Что-то пошло не так...</h1>
-    <strong>Код ${statusCode}</strong>
-    <h2><#if message?has_content>${message}</#if></h2>
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-danger">
+                <div class="card-body text-center py-5">
+                    <h1 class="display-1 text-danger">${statusCode}</h1>
+                    <h2 class="mb-4">Что-то пошло не так...</h2>
+                    <#if message?has_content>
+                        <p class="lead text-muted">${message}</p>
+                    </#if>
+                    <a href="${contextPath}/" class="btn btn-primary mt-3">Вернуться на главную</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </#macro>

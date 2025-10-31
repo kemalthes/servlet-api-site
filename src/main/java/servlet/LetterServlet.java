@@ -34,25 +34,26 @@ public class LetterServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String pathInfo = req.getPathInfo();
-
         LetterViewDto letter;
         List<CommentViewDto> comments;
-
+        int PAGE = 1;
+        int PAGE_SIZE = 6;
         try {
-            comments = commentService.getByLetterId(pathInfo);
+            comments = commentService.getByLetterId(pathInfo, PAGE, PAGE_SIZE);
             letter = letterService.getCheckedByPath(pathInfo);
         } catch (PathVariableException e) {
             resp.sendError(404);
             return;
         }
-
+        if (pathInfo == null || pathInfo.length() <= 1) {
+            resp.sendError(404);
+            return;
+        }
         req.setAttribute("letter", letter);
         req.setAttribute("comments", comments);
-
         String email = (String) req.getSession().getAttribute("email");
         String currentUserUuid = userService.findUserByEmail(email).map(UserViewDto::getUuid).orElse(null);
         req.setAttribute("currentUserUuid", currentUserUuid);
-
         req.getRequestDispatcher("/ftl/letter.ftl").forward(req, resp);
     }
 }

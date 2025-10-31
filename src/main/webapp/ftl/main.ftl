@@ -3,53 +3,76 @@
 
 <#macro title>HistLet</#macro>
 
-<#macro scripts></#macro>
-
 <#macro content>
     <section>
-        <h1>Все письма</h1>
+        <h1 class="mb-4">Все письма</h1>
         <#if letters?hasContent>
-            <div>
-                <form id="filterForm">
-                    <label>
-                        <input type="text" name="query" placeholder="Поиск...">
-                    </label>
-                    <label>
-                        <select name="sortOrder">
-                            <option value="default">По умолчанию</option>
-                            <option value="year_asc">Год по возрастанию</option>
-                            <option value="year_desc">Год по убыванию</option>
-                        </select>
-                    </label>
-                    <button type="submit">Применить</button>
-                </form>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="filterForm" class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" name="query" class="form-control" placeholder="Поиск...">
+                        </div>
+                        <div class="col-md-4">
+                            <select name="sortOrder" class="form-select">
+                                <option value="default">По умолчанию</option>
+                                <option value="year_asc">Год по возрастанию</option>
+                                <option value="year_desc">Год по убыванию</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">Применить</button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div id="lettersContainer">
+            
+            <div id="lettersContainer" class="row g-4">
                 <#list letters as letter>
-                    <article>
-                        <h2>
-                            <p>${letter.title()?html}</p>
-                            <span>(${(letter.year()!'—')?html})</span>
-                        </h2>
-                        <p>Отправитель:<a href="${contextPath}/history-figure/${letter.senderId()}"> ${(letter.sender()!'—')?html}</a></p>
-                        <p>Адресат: <a href="${contextPath}/history-figure/${letter.respondentId()}"> ${(letter.respondent()!'—')?html}</a></p>
-                        <p>Добавил: <a href="${contextPath}/profile/${letter.userUuid()}">${(letter.user()!'—')?html}</a></p>
-
-                        <#assign text = (letter.text()!'')?string />
-                        <#if text?length gt 120>
-                            <#assign shortText = text?substring(0, 120) + '…' />
-                        <#else>
-                            <#assign shortText = text />
-                        </#if>
-                        <p>${shortText?html}</p>
-                        <a href="${contextPath}/letters/${letter.id()?c}">Открыть</a>
-                    </article>
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    ${letter.title()?html}
+                                    <span class="text-muted">(${(letter.year()!'—')?html})</span>
+                                </h5>
+                                <p class="card-text small mb-1">
+                                    <strong>От:</strong> 
+                                    <a href="${contextPath}/history-figure/${letter.senderId()}" class="text-decoration-none">
+                                        ${(letter.sender()!'—')?html}
+                                    </a>
+                                </p>
+                                <p class="card-text small mb-1">
+                                    <strong>Кому:</strong> 
+                                    <a href="${contextPath}/history-figure/${letter.respondentId()}" class="text-decoration-none">
+                                        ${(letter.respondent()!'—')?html}
+                                    </a>
+                                </p>
+                                <p class="card-text small mb-2">
+                                    <strong>Добавил:</strong> 
+                                    <a href="${contextPath}/profile/${letter.userUuid()}" class="text-decoration-none">
+                                        ${(letter.user()!'—')?html}
+                                    </a>
+                                </p>
+                                
+                                <#assign text = (letter.text()!'')?string />
+                                <#if text?length gt 120>
+                                    <#assign shortText = text?substring(0, 120) + '…' />
+                                <#else>
+                                    <#assign shortText = text />
+                                </#if>
+                                <p class="card-text flex-grow-1">${shortText?html}</p>
+                                
+                                <a href="${contextPath}/letters/${letter.id()?c}" class="btn btn-outline-primary mt-auto">Открыть</a>
+                            </div>
+                        </div>
+                    </div>
                 </#list>
             </div>
         <#else>
-            <div>
-                <p>Письма отсутствуют</p>
-                <p>Скоро добавятся новые письма!</p>
+            <div class="alert alert-info">
+                <h4 class="alert-heading">Письма отсутствуют</h4>
+                <p class="mb-0">Скоро добавятся новые письма!</p>
             </div>
         </#if>
     </section>

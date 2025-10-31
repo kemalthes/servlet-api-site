@@ -5,38 +5,72 @@
 
 <#macro title>HistLet</#macro>
 
-<#macro scripts></#macro>
-
 <#macro content>
-    <h1>Историческая личность</h1>
     <#if historyFigure?has_content>
-        <p>${historyFigure.name}</p>
-        <br>
-        <p>${historyFigure.born} - ${historyFigure.died}</p>
-        <br>
-        <p>${historyFigure.description}</p>
-        <br>
-        <img src="${historyFigure.avatarUrl}" alt="" width="300" height="200">
-        <br>
-        <#list letters as letter>
-            <article>
-                <h2>
-                    <p>${letter.title()?html}</p>
-                    <span>(${(letter.year()!'—')?html})</span>
-                </h2>
-                <p>Отправитель:<a href="${contextPath}/history-figure/${letter.senderId()}"> ${(letter.sender()!'—')?html}</a></p>
-                <p>Адресат: <a href="${contextPath}/history-figure/${letter.respondentId()}"> ${(letter.respondent()!'—')?html}</a></p>
-                <p>Добавил: <a href="${contextPath}/profile/${letter.userUuid()}">${(letter.user()!'—')?html}</a></p>
-
-                <#assign text = (letter.text()!'')?string />
-                <#if text?length gt 120>
-                    <#assign shortText = text?substring(0, 120) + '…' />
-                <#else>
-                    <#assign shortText = text />
-                </#if>
-                <p>${shortText?html}</p>
-                <a href="${contextPath}/letters/${letter.id()?c}">Открыть</a>
-            </article>
-        </#list>
+        <div class="row mb-4">
+            <div class="col-lg-4 mb-3">
+                <div class="card">
+                    <img src="${historyFigure.avatarUrl}" class="card-img-top" alt="${historyFigure.name}" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <h3 class="card-title">${historyFigure.name}</h3>
+                        <p class="card-text text-muted">${historyFigure.born} - ${historyFigure.died}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h4 class="mb-0">О личности</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">${historyFigure.description}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="mb-4">Письма</h2>
+        <div class="row g-4">
+            <#list letters as letter>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                ${letter.title()?html}
+                                <span class="text-muted">(${(letter.year()!'—')?html})</span>
+                            </h5>
+                            <p class="card-text small mb-1">
+                                <strong>От:</strong> 
+                                <a href="${contextPath}/history-figure/${letter.senderId()}" class="text-decoration-none">
+                                    ${(letter.sender()!'—')?html}
+                                </a>
+                            </p>
+                            <p class="card-text small mb-1">
+                                <strong>Кому:</strong> 
+                                <a href="${contextPath}/history-figure/${letter.respondentId()}" class="text-decoration-none">
+                                    ${(letter.respondent()!'—')?html}
+                                </a>
+                            </p>
+                            <p class="card-text small mb-2">
+                                <strong>Добавил:</strong> 
+                                <a href="${contextPath}/profile/${letter.userUuid()}" class="text-decoration-none">
+                                    ${(letter.user()!'—')?html}
+                                </a>
+                            </p>
+                            
+                            <#assign text = (letter.text()!'')?string />
+                            <#if text?length gt 120>
+                                <#assign shortText = text?substring(0, 120) + '…' />
+                            <#else>
+                                <#assign shortText = text />
+                            </#if>
+                            <p class="card-text flex-grow-1">${shortText?html}</p>
+                            
+                            <a href="${contextPath}/letters/${letter.id()?c}" class="btn btn-outline-primary mt-auto">Открыть</a>
+                        </div>
+                    </div>
+                </div>
+            </#list>
+        </div>
     </#if>
 </#macro>

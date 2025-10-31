@@ -6,7 +6,6 @@ function setupLetterList(options) {
     const filterForm = document.querySelector(options.formSelector);
     function loadLetters(page, append = false) {
         if (isLoading || noMoreLetters) {
-            console.log('Loading cancelled: isLoading =', isLoading, ', noMoreLetters =', noMoreLetters);
             return;
         }
         isLoading = true;

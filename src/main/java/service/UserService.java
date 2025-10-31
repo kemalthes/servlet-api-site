@@ -1,6 +1,7 @@
 package service;
 
 import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import dto.ErrorDto;
 import dto.UserViewDto;
 import entity.User;
@@ -32,7 +33,10 @@ public class UserService {
         byte[] bytes = new byte[available];
         part.getInputStream().read(bytes);
         cloudinary.uploader().upload(bytes, new HashMap<>());
-        Map uploadResult = cloudinary.uploader().upload(bytes, new HashMap<>());
+        Map uploadResult = cloudinary.uploader().upload(bytes, ObjectUtils.asMap(
+                "public_id", uuid,
+                "overwrite", true
+        ));
         Optional<User> optionalUser = userRepository.findByUuid(uuid);
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();

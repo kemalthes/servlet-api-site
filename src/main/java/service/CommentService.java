@@ -18,7 +18,7 @@ public class CommentService {
         this.repository = repository;
     }
 
-    public List<CommentViewDto> getByLetterId(String pathInfo) throws PathVariableException {
+    public List<CommentViewDto> getByLetterId(String pathInfo, int page, int pageSize) throws PathVariableException {
         if (pathInfo == null || pathInfo.length() <= 1) {
             throw new PathVariableException("Path info is null");
         }
@@ -26,9 +26,9 @@ public class CommentService {
         try {
             pathVariable = Integer.parseInt(pathInfo.substring(1));
         } catch (NumberFormatException e) {
-            throw new RuntimeException(e);
+            throw new PathVariableException(e);
         }
-        return repository.getCommentsByLetterId(pathVariable);
+        return repository.getCommentsByLetterId(pathVariable, page, pageSize);
     }
 
     public int save(Comment comment) throws QueryFailedException {
@@ -41,6 +41,7 @@ public class CommentService {
         }
         return id;
     }
+
     public void delete(int id) {
         if (!repository.delete(id)) {
             throw new QueryFailedException();

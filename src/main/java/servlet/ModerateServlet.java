@@ -26,7 +26,6 @@ public class ModerateServlet extends HttpServlet {
         int PAGE = 1;
         int PAGE_SIZE = 5;
         List<LetterViewDto> letters = letterService.getAllUncheckedLetterViews(PAGE, PAGE_SIZE);
-        System.out.println(letters);
         if (letters != null && !letters.isEmpty()) {
             req.setAttribute("letters", letters);
         }

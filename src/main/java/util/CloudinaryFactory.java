@@ -11,12 +11,12 @@ public class CloudinaryFactory {
 
     private CloudinaryFactory() {}
 
-    public static Cloudinary getInstance() {
+    public static Cloudinary getInstance(String cloudName, String apiKey, String apiSecret) {
         if (cloudinary == null) {
             Map<String, String> config = new HashMap<>();
-            config.put("cloud_name", System.getenv("CLOUD_NAME"));
-            config.put("api_key", System.getenv("API_KEY"));
-            config.put("api_secret", System.getenv("API_SECRET"));
+            config.put("cloud_name", cloudName);
+            config.put("api_key", apiKey);
+            config.put("api_secret", apiSecret);
             cloudinary = new Cloudinary(config);
         }
         return cloudinary;

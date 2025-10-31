@@ -20,19 +20,21 @@ public class CommentRepository {
         this.dataSource = dataSource;
     }
 
-    public List<CommentViewDto> getCommentsByLetterId(Integer id) {
+    public List<CommentViewDto> getCommentsByLetterId(Integer id, int page, int pageSize) {
         List<CommentViewDto> comments = new ArrayList<>();
-        //language=sql
         String QUERY = """
-                select c.id, u.name, u.uuid, c.text
-                from comments c
-                join users u on c.sender = u.uuid
-                where c.letter = ?
-                order by created_at
-                """;
+            select c.id, u.name, u.uuid, c.text
+            from comments c
+            join users u on c.sender = u.uuid
+            where c.letter = ?
+            order by c.created_at desc
+            limit ? offset ?
+            """;
         try (Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(QUERY)) {
             preparedStatement.setInt(1, id);
+            preparedStatement.setInt(2, pageSize); // лимит
+            preparedStatement.setInt(3, (page - 1) * pageSize); // offset
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
                 comments.add(new CommentViewDto(

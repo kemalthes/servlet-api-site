@@ -34,7 +34,7 @@ public class FilterServlet extends HttpServlet {
             filterProperty = "year";
         }
         int page = 1;
-        int pageSize = 5;
+        int pageSize = 6;
         String pageParam = req.getParameter("page");
         if (pageParam != null) {
             try {

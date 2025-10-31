@@ -27,11 +27,15 @@ public class ContextListener implements ServletContextListener {
     public void contextInitialized(ServletContextEvent sce) {
         ServletContext servletContext = sce.getServletContext();
         HikariDataSource dataSource = HikariFactory.create(
-                "jdbc:postgresql://localhost:5432/oris_semester_work_db",
-                    "postgres",
-                "root"
+                System.getenv("K_DB_URL"),
+                System.getenv("K_DB_USER"),
+                System.getenv("K_BD_PASSWORD")
         );
-        Cloudinary cloudinary = CloudinaryFactory.getInstance();
+        Cloudinary cloudinary = CloudinaryFactory.getInstance(
+                System.getenv("CLOUD_NAME"),
+                System.getenv("API_KEY"),
+                System.getenv("API_SECRET")
+        );
         LetterRepository letterRepository = new LetterRepository(dataSource);
         CommentRepository commentRepository = new CommentRepository(dataSource);
         UserRepository userRepository = new UserRepository(dataSource);

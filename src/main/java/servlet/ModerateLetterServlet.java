@@ -68,7 +68,6 @@ public class ModerateLetterServlet extends HttpServlet {
         }
         String title = req.getParameter("title");
         String text = req.getParameter("text");
-        String email = (String) req.getSession().getAttribute("email");
         String creator = null;
         if (letterService.getUncheckedByPath(pathInfo) != null) {
             creator = letterService.getUncheckedByPath(pathInfo).userUuid();

@@ -232,4 +232,15 @@ public class LetterRepository {
             throw new RuntimeException(e);
         }
     }
+
+    public boolean deleteById(int letterId) {
+        String sql = "delete from letters where id = ?";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, letterId);
+            return ps.executeUpdate() != 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
