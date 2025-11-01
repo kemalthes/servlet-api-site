@@ -41,7 +41,7 @@
                             
                             <div class="mb-3">
                                 <label for="title" class="form-label">Название:</label>
-                                <input type="text" id="title" name="title" class="form-control" required maxlength="255" value="${letter.title()}">
+                                <input type="text" id="title" name="title" class="form-control" required maxlength="255" value="${letter.title()?html}">
                             </div>
                             
                             <div class="mb-3">
@@ -51,7 +51,7 @@
                             
                             <div class="mb-3">
                                 <label for="text" class="form-label">Текст письма:</label>
-                                <textarea id="text" name="text" class="form-control" rows="6" required>${letter.text()}</textarea>
+                                <textarea id="text" name="text" class="form-control" rows="6" required>${letter.text()?html}</textarea>
                             </div>
                             <button type="submit" class="btn btn-warning w-100 mb-2">Сохранить изменения</button>
                             <button type="button" class="btn btn-sm btn-outline-danger w-100 deleteLetterBtn mb-2" data-letter-id="${letter.id()}">

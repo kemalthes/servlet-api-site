@@ -24,7 +24,7 @@
                         <div class="mb-3">
                             <label for="email" class="form-label">Email:</label>
                             <input type="text" id="email" name="email" class="form-control" 
-                                   value="<#if signUpDto?has_content>${signUpDto.email}</#if>" 
+                                   value="<#if signUpDto?has_content>${signUpDto.email?html}</#if>"
                                    onblur="checkEmailAvailability()">
                             <div class="text-danger small" id="emailError"></div>
                             <div class="text-success small" id="emailAvailability"></div>
@@ -44,7 +44,7 @@
                         <div class="mb-3">
                             <label for="name" class="form-label">Никнейм:</label>
                             <input type="text" id="name" name="name" class="form-control" 
-                                   value="<#if signUpDto?has_content>${signUpDto.name}</#if>">
+                                   value="<#if signUpDto?has_content>${signUpDto.name?html}</#if>">
                             <div class="text-danger small" id="nameError"></div>
                         </div>
                         

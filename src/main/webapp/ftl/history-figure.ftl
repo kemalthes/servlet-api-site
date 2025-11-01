@@ -12,7 +12,7 @@
                 <div class="card">
                     <img src="${historyFigure.avatarUrl}" class="card-img-top" alt="${historyFigure.name}" style="height: 300px; object-fit: cover;">
                     <div class="card-body">
-                        <h3 class="card-title">${historyFigure.name}</h3>
+                        <h3 class="card-title">${historyFigure.name?html}</h3>
                         <p class="card-text text-muted">${historyFigure.born} - ${historyFigure.died}</p>
                     </div>
                 </div>
@@ -23,7 +23,7 @@
                         <h4 class="mb-0">О личности</h4>
                     </div>
                     <div class="card-body">
-                        <p class="card-text">${historyFigure.description}</p>
+                        <p class="card-text">${historyFigure.description?html}</p>
                     </div>
                 </div>
             </div>

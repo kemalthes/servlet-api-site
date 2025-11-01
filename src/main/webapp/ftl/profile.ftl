@@ -13,8 +13,8 @@
                 <div class="card">
                     <img src="${user.avatarUrl}" class="card-img-top" alt="Аватар" style="height: 300px; object-fit: cover;">
                     <div class="card-body text-center">
-                        <h4 class="card-title">${user.name}</h4>
-                        <p class="card-text text-muted">${user.email}</p>
+                        <h4 class="card-title">${user.name?html}</h4>
+                        <p class="card-text text-muted">${user.email?html}</p>
                     </div>
                 </div>
             </div>

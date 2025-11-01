@@ -3,7 +3,7 @@
         <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="mb-0">
                 <a href="${contextPath}/profile/${comment.senderUuid()}" class="text-decoration-none">
-                    ${comment.sender()!""}
+                    ${comment.sender()?html!""}
                 </a>
             </h6>
             <#if currentUserUuid?? && comment.senderUuid() == currentUserUuid || userRole == "moderator">
@@ -12,6 +12,6 @@
                 </button>
             </#if>
         </div>
-        <pre class="mb-0 text-wrap">${comment.text()!""}</pre>
+        <pre class="mb-0 text-wrap">${comment.text()?html!""}</pre>
     </div>
 </div>

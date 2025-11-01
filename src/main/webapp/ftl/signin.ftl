@@ -24,7 +24,7 @@
                         <div class="mb-3">
                             <label for="email" class="form-label">Email:</label>
                             <input type="text" id="email" name="email" class="form-control" 
-                                   value="<#if signInDto?has_content>${signInDto.email}</#if>">
+                                   value="<#if signInDto?has_content>${signInDto.email?html}</#if>">
                             <div class="text-danger small" id="emailError"></div>
                         </div>
                         
