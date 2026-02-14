@@ -1,0 +1,27 @@
+services:
+  servlet_app:
+    container_name: servlet_app
+    build: .
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    ports:
+      - "18080:8080"
+
+  postgres:
+    image: postgres:16
+    container_name: history_db_postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${K_DB_NAME:-postgres}
+      POSTGRES_USER: ${K_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${K_DB_PASSWORD:-postgres}
+    ports:
+      - "15432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:

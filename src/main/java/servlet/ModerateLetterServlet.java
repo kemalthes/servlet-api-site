@@ -2,10 +2,7 @@ package servlet;
 
 import dto.HistoryFigureOptionDto;
 import dto.LetterViewDto;
-import dto.UserViewDto;
-import entity.HistoryFigure;
 import entity.Letter;
-import entity.User;
 import exception.PathVariableException;
 import exception.QueryFailedException;
 import service.HistoryFigureService;

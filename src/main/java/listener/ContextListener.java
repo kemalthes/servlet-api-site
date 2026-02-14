@@ -29,7 +29,7 @@ public class ContextListener implements ServletContextListener {
         HikariDataSource dataSource = HikariFactory.create(
                 System.getenv("K_DB_URL"),
                 System.getenv("K_DB_USER"),
-                System.getenv("K_BD_PASSWORD")
+                System.getenv("K_DB_PASSWORD")
         );
         Cloudinary cloudinary = CloudinaryFactory.getInstance(
                 System.getenv("CLOUD_NAME"),
